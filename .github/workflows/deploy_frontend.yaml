@@ -46,7 +46,4 @@ jobs:
 
       - name: Sync S3 Bucket
         working-directory: ./frontend/dist
-        run: |
-          destination="${AWS_S3_BUCKET_NAME_UI%/}"
-          case "$destination" in leoding-ui|leoding-ui/leaderboard) ;; *) echo "Unexpected UI destination" >&2; exit 1 ;; esac
-          aws s3 sync . "s3://leoding-ui/leaderboard/" --delete
+        run: aws s3 sync . s3://${{ env.AWS_S3_BUCKET_NAME_UI }}/leaderboard/ --delete

@@ -17,6 +17,10 @@ permissions:
   id-token: write
   contents: read
 
+concurrency:
+  group: leaderboard-ui-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -46,4 +50,4 @@ jobs:
 
       - name: Sync S3 Bucket
         working-directory: ./frontend/dist
-        run: aws s3 sync . s3://${{ env.AWS_S3_BUCKET_NAME_UI }}/leaderboard/ --delete
+        run: aws s3 sync . s3://${{ env.AWS_S3_BUCKET_NAME_UI }}/leaderboard/ --cache-control no-cache --delete
